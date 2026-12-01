@@ -108,6 +108,9 @@ class PermissionBoundaryEnum(StrEnum):
     # slides, QR, social links). Same append-only rule as TRANSFER_ORDER above.
     CUSTOMER_DISPLAY = "customer_display"
 
+    # The change log. Same append-only rule as TRANSFER_ORDER above.
+    AUDIT = "audit"
+
 
 class PermissionActionEnum(StrEnum):
     """What a permission lets you do within its boundary.
