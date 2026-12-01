@@ -326,7 +326,7 @@ class FilterSpec[TValue]:
             base_type=bool,
             required=required,
             lookup=FilterLookupEnum.EQ,
-            choices=("true", "false"),
+            # No choices: the value is already a parsed bool, never "true"/"false".
             description=description,
         )
 

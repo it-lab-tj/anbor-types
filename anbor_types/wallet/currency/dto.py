@@ -41,3 +41,15 @@ class CurrencyDetailedInternalDTO(msgspec.Struct):
     id: ID_T
     code_symbol: str
     bid: int
+
+
+class CurrencyTemplateDTO(msgspec.Struct):
+    """A global currency a company may add; it is copied, never edited."""
+
+    id: ID_T
+    name: str
+    short_name: str
+    code_symbol: str
+    code: int
+    fractional_unit: str
+    flag: str
