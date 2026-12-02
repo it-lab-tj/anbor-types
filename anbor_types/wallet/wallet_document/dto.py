@@ -28,13 +28,13 @@ from anbor_types.api.constants import DECIMAL_ZERO
 
 class WalletDocumentListDTO(msgspec.Struct):
     id: ID_T
-    cash_desk: CashDeskShortListDTO
     amount: Decimal
     confirmed_at: datetime
     kind: WalletDocumentKindEnum
     created_at: datetime
     number: str
     rate: Decimal
+    cash_desk: Optional[CashDeskShortListDTO] = None
     created_by: Optional[AuthorInfoShortDTO] = None
     subject: Optional[NameIdDTO] = None
     operating_expense: Optional[OperatingExpenseShortListDTO] = None
@@ -54,7 +54,6 @@ class WalletDocumentDetailedDTO(msgspec.Struct):
 
     id: ID_T
     amount: Decimal
-    cash_desk: CashDeskShortListDTO
     kind: WalletDocumentKindEnum
     created_at: datetime
     confirmed_at: datetime
@@ -67,6 +66,7 @@ class WalletDocumentDetailedDTO(msgspec.Struct):
     operating_expense: OperatingExpenseShortListDTO
     created_by: Optional[AuthorInfoShortDTO] = None
     vendor_code: Optional[str] = None
+    cash_desk: Optional[CashDeskShortListDTO] = None
     business_document_id: Optional[ID_T] = None
     receiver: Optional[CounterpartyShortDTO] = None
     storage: Optional[NameIdDTO] = None

@@ -20,9 +20,10 @@ ID_MAX = 2**31 - 1  # 32 bits
 DECIMAL_PRICE_DIGITS = 20
 DECIMAL_PRICE_PLACES = 4
 # The largest numeric(DIGITS, PLACES) value, so the API never accepts what the column refuses.
-PRICE_MAX = Decimal(10) ** (DECIMAL_PRICE_DIGITS - DECIMAL_PRICE_PLACES) - Decimal(
-    10
-) ** -DECIMAL_PRICE_PLACES
+PRICE_MAX = (
+    Decimal(10) ** (DECIMAL_PRICE_DIGITS - DECIMAL_PRICE_PLACES)
+    - Decimal(10) ** -DECIMAL_PRICE_PLACES
+)
 DECIMAL_ZERO = Decimal("0.00")
 NIL_UUID = UUID(int=0)
 PRICE_GT = DECIMAL_ZERO
