@@ -57,7 +57,7 @@ class CatalogFeedItemDTO(msgspec.Struct):
     describe it: its category, that category's characteristics and values, its
     images and its variants all travel with it.
 
-    Carries no stock: `remains` lives on `handbook_product` and moves with every
+    Carries no stock: `remains` lives on `catalog_product` and moves with every
     sale, receipt and transfer, which would turn the feed into a warehouse
     traffic log instead of a record of catalog edits.
     """

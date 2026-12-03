@@ -21,7 +21,7 @@ class CharacteristicKindEnum(StrEnum):
     """Input type of a category characteristic.
 
     Mirrors the legacy ``CategoryCharacteristic.TYPE`` choices, which is what
-    the ``handbook_categorycharacteristic.kind`` column already holds; the
+    the ``catalog_categorycharacteristic.kind`` column already holds; the
     catalog-entry import path writes ``CHAR``.
     """
 

@@ -11,3 +11,8 @@ class CountryListQuery(ListQuery, metaclass=FilterMeta):
     # Matches the global country's name.
     search: Annotated[Optional[ATSearch], FilterSpec.string()] = None
     status: AFStatus
+
+
+class DefaultCountryListQuery(ListQuery, metaclass=FilterMeta):
+    # Matches the country name or its dial code.
+    search: Annotated[Optional[ATSearch], FilterSpec.string()] = None

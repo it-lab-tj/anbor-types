@@ -1,6 +1,6 @@
 from typing import Annotated, Optional
 
-from pydantic import StringConstraints
+from pydantic import StringConstraints, model_validator
 
 from anbor_types import ID_T, BasePydanticModel, Command
 from anbor_types.common.annotated import ATPassword
@@ -53,6 +53,22 @@ class SetMyPushTokenCommand(Command):
     """FCM token of the caller's CURRENT session; None stops pushes to it."""
 
     push_token: Optional[ATPushToken] = None
+
+
+class UserSetPasswordCommand(Command):
+    """The caller changes their own password. The user is the context's, never a
+    body field, so this cannot be aimed at someone else."""
+
+    old_password: ATPassword
+    new_password: ATPassword
+    password_confirmation: ATPassword
+
+    @model_validator(mode="after")
+    def _confirmed(self) -> "UserSetPasswordCommand":
+        if self.new_password != self.password_confirmation:
+            raise ValueError("Пароли не совпадают")
+
+        return self
 
 
 class UserLoginCommand(Command):
