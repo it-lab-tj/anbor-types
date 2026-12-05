@@ -16,12 +16,15 @@ from anbor_types.common.constraints import (
     DISCOUNT_MAX,
     DESCRIPTION_MAX_LENGTH,
     APP_VERSION_REGEX,
+    ENTITY_NAME_REGEX,
+    NAME_MAX_LENGTH,
 )
 from anbor_types.utils.filter.types import FilterSpec
 from anbor_types.utils.functions import (
     set_timezone,
     parse_single_line_str,
     default_utc_now,
+    collapse_whitespace,
 )
 from anbor_types.common.constraints import (
     ADDRESS_MAX_LENGTH,
@@ -33,6 +36,20 @@ from anbor_types.utils.validators import regex_validator_factory
 
 # ===== Str =====
 type ATSingleLineStr = Annotated[str, BeforeValidator(parse_single_line_str)]
+
+# Shared name of an entity. Whitespace is collapsed before the check, so
+# "склад " and "склад  X" are stored as "склад" and "склад X" -- the name
+# uniqueness checks rely on that. Narrow the length per model to its column:
+# `Annotated[ATName, Field(max_length=...)]`.
+type ATName = Annotated[
+    str,
+    BeforeValidator(collapse_whitespace),
+    StringConstraints(
+        min_length=1,
+        max_length=NAME_MAX_LENGTH,
+        pattern=ENTITY_NAME_REGEX.pattern,
+    ),
+]
 
 type ATAppVersion = Annotated[
     str,

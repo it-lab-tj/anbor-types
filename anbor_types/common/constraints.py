@@ -18,6 +18,14 @@ NAME_MIN_LENGTH = 3
 # TITLE_REGEX plus ( ) № & -- real handbook and catalog names use them.
 NAME_REGEX = regex.compile(r"^[\p{L}\p{N} .,:\_+\/\\\-()№&]+$")
 
+# Shape only, not a charset: words of letters/marks/digits/punctuation/symbols
+# joined by single spaces. Rejects control and invisible chars (zero-width etc.),
+# so two names that look identical are byte-identical once ATName collapses spaces.
+# Marks (\p{M}) are allowed on purpose: stress accents occur in real names.
+ENTITY_NAME_REGEX = regex.compile(
+    r"^[\p{L}\p{M}\p{N}\p{P}\p{S}]+(?: [\p{L}\p{M}\p{N}\p{P}\p{S}]+)*$"
+)
+
 
 # SLUG
 SLUG_MAX_LENGTH = 300

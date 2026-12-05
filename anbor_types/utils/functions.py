@@ -16,6 +16,11 @@ def parse_single_line_str(v: str) -> str:
     return parse_str(v).replace("\n", "")
 
 
+def collapse_whitespace(v: Any) -> Any:
+    # Non-str passes through so pydantic reports string_type instead of crashing.
+    return parse_str(v) if isinstance(v, str) else v
+
+
 def min_length_exceeded(field: str) -> str:
     return f"Длина {field} слишком короткая"
 
