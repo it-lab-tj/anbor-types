@@ -69,6 +69,9 @@ class CatalogEntryProfitHistoryListDTO(msgspec.Struct):
     shipped_at: datetime
     name: str
     count: Decimal
+    vendor_code: str
+    debit: SubjectShortDTO
+    credit: SubjectShortDTO
     characteristics: Tuple[CharacteristicValuePairDTO, ...]
     price: Annotated[
         Union[Decimal, msgspec.UnsetType],
@@ -76,6 +79,7 @@ class CatalogEntryProfitHistoryListDTO(msgspec.Struct):
             description="Omitted when the caller lacks product.read_purchase_price."
         ),
     ]
+    currency: NameIdDTO
     discount: Decimal
     amount: Decimal
     created_by: AuthorInfoShortDTO
