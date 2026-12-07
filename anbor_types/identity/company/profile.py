@@ -122,21 +122,6 @@ class CompanyDetailDTO(msgspec.Struct):
     updated_at: datetime
 
 
-class CompanySettingsDTO(msgspec.Struct):
-    """The company defaults as every route returns them. A key never saved reads
-    as its default."""
-
-    decimal_places: int = 2
-    # 1 = FIFO, 2 = average.
-    costing_method: int = 1
-    business_orientation: Optional[int] = None
-    marketplace_url: Optional[str] = None
-    vat_enabled: bool = False
-    # A decimal as a string.
-    vat_rate: str = "0"
-    timezone: str = "Asia/Dushanbe"
-
-
 class CompanyDefaultsUpdateDTO(BasePydanticModel):
     """Full state of the `defaults` block of the company settings. Keys the
     block holds beyond these (other modules') are kept as they are."""
