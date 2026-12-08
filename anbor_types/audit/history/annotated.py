@@ -4,8 +4,6 @@ from typing import Literal
 type ATAuditContentType = Literal[
     "purchase_document",
     "sale_document",
-    "return_in_document",
-    "return_out_document",
     "transfer_document",
     "adjustment_document",
     "service_document",
