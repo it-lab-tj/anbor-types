@@ -47,6 +47,8 @@ class InventoryAnalyticsLiquidDTO(msgspec.Struct):
     sales_count: int
     revenue: Decimal
     revenue_change_percent: Optional[Decimal]
+    # The product's first image or nothing, as on `InventoryAnalyticsIlliquidDTO`.
+    images: Tuple[ImageMediumDTO, ...] = ()
 
 
 class InventoryAnalyticsIlliquidDTO(msgspec.Struct):
