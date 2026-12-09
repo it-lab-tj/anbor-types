@@ -29,13 +29,15 @@ type ATCatalogEntryDescription = Annotated[
 
 
 # ===== PRODUCT =====
+# Only "not blank" is enforced here: ~80% of legacy barcodes are shorter than
+# PROFILE_IDENTIFIER_MIN_LENGTH, and re-sending one on update must not fail.
+# TODO: enforce PROFILE_IDENTIFIER_MIN_LENGTH / _REGEX once legacy codes are cleaned.
 type ATProductProfileIdentifier = Annotated[
     str,
-    constr(
-        max_length=product_constraints.PROFILE_IDENTIFIER_MAX_LENGTH,
-        min_length=product_constraints.PROFILE_IDENTIFIER_MIN_LENGTH,
-        pattern=product_constraints.PROFILE_IDENTIFIER_REGEX,
+    StringConstraints(
         strip_whitespace=True,
+        min_length=1,
+        max_length=product_constraints.PROFILE_IDENTIFIER_MAX_LENGTH,
     ),
 ]
 type ATProductProfileCharValues = Annotated[

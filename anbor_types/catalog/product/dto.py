@@ -21,7 +21,7 @@ from anbor_types.catalog.category.dto import (
 )
 from anbor_types.catalog.constraints import CATALOG_ENTRY_VARIANT_CHAR_VALUES_MAX_COUNT
 from anbor_types.catalog.enums import CatalogEntryKindEnum
-from anbor_types.catalog.product.constraints import IMAGES_MAX_COUNT, PROFILES_MAX_COUNT
+from anbor_types.catalog.product.constraints import IMAGES_MAX_COUNT, PROFILES_MAX_COUNT, PROFILES_MIN_COUNT
 from anbor_types.common.annotated import ATPrice
 from anbor_types.common.dto import NameDTO, NameIdDTO
 
@@ -80,13 +80,10 @@ class ProductCreateDTO(CatalogEntryCreateDTO):
     # a markup can omit it; explicit values still go through ATPrice.
     surcharge: ATPrice = DECIMAL_ZERO
 
+    # Required, >=1: a product without a barcode profile is unsellable by scan.
     profiles: Annotated[
-        Optional[List[CatalogEntryProfileCreateDTO]],
-        conlist(
-            item_type=CatalogEntryProfileCreateDTO,
-            max_length=PROFILES_MAX_COUNT,
-        ),
-        Field(default_factory=list),
+        List[CatalogEntryProfileCreateDTO],
+        Field(min_length=PROFILES_MIN_COUNT, max_length=PROFILES_MAX_COUNT),
     ]
 
 
@@ -100,13 +97,11 @@ class ProductUpdateDTO(CatalogEntryUpdateDTO):
         Field(default_factory=list, max_length=IMAGES_MAX_COUNT),
     ]
 
+    # Required, >=1: an update must always carry the product's full profile list,
+    # otherwise a product that lost its profiles could be saved without a barcode.
     profiles: Annotated[
         List[ProductProfileUpsertDTO],
-        conlist(
-            item_type=ProductProfileUpsertDTO,
-            max_length=PROFILES_MAX_COUNT,
-        ),
-        Field(default_factory=list),
+        Field(min_length=PROFILES_MIN_COUNT, max_length=PROFILES_MAX_COUNT),
     ]
     files: Annotated[
         List[ID_T],
