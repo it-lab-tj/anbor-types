@@ -2,7 +2,7 @@ from decimal import Decimal
 from typing import Annotated, List, Optional, Tuple, Union
 
 import msgspec
-from pydantic import conlist, Field
+from pydantic import Field
 
 from anbor_types import INT_ID_T, ID_T, BasePydanticModel
 from anbor_types.api.constants import DECIMAL_ZERO
@@ -21,7 +21,11 @@ from anbor_types.catalog.category.dto import (
 )
 from anbor_types.catalog.constraints import CATALOG_ENTRY_VARIANT_CHAR_VALUES_MAX_COUNT
 from anbor_types.catalog.enums import CatalogEntryKindEnum
-from anbor_types.catalog.product.constraints import IMAGES_MAX_COUNT, PROFILES_MAX_COUNT, PROFILES_MIN_COUNT
+from anbor_types.catalog.product.constraints import (
+    IMAGES_MAX_COUNT,
+    PROFILES_MAX_COUNT,
+    PROFILES_MIN_COUNT,
+)
 from anbor_types.common.annotated import ATPrice
 from anbor_types.common.dto import NameDTO, NameIdDTO
 

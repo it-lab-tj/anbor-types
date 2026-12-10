@@ -70,8 +70,9 @@ class CatalogEntryProfitHistoryListDTO(msgspec.Struct):
     name: str
     count: Decimal
     vendor_code: str
-    debit: SubjectShortDTO
-    credit: SubjectShortDTO
+    business_document_id: ID_T
+    storage: NameIdDTO
+    subject: NameIdDTO
     characteristics: Tuple[CharacteristicValuePairDTO, ...]
     price: Annotated[
         Union[Decimal, msgspec.UnsetType],
