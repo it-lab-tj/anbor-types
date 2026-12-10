@@ -31,11 +31,3 @@ class FolderListDTO(msgspec.Struct):
 class FolderDetailedDTO(FolderListDTO):
     # No images here: they are listed on the image route with `folder_id`.
     ...
-
-
-class GalleryCountsDTO(msgspec.Struct):
-    folder_count: int
-    image_count: int
-    # Whoever last touched the most recently updated folder; None without folders.
-    user: Optional[AuthorInfoShortDTO]
-    updated_at: Optional[datetime]

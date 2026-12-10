@@ -1,10 +1,9 @@
 from datetime import datetime
-from typing import Annotated, List, Optional, Union
+from typing import List, Optional
 
 import msgspec
 
 from anbor_types import ID_T
-from anbor_types.gallery.folder.dto import GalleryCountsDTO
 from anbor_types.handbook.favorite.dto import FavoriteDTO
 
 
@@ -46,7 +45,3 @@ class HandbookCountsDTO(msgspec.Struct):
     # Connected platform modules: `count` and `active_count` are the connected
     # ones, `inactive_count` the offered ones the company has not connected.
     module: HandbookCountDTO
-    gallery: Annotated[
-        Union[GalleryCountsDTO, msgspec.UnsetType],
-        msgspec.Meta(description="Omitted when the caller lacks gallery.read."),
-    ]
