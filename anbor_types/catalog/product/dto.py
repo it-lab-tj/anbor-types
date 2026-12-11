@@ -210,6 +210,13 @@ class CatalogEntryPositionListDTO(msgspec.Struct):
     kind: CatalogEntryKindEnum
     images: Tuple[CatalogEntryImageListDTO, ...] = msgspec.field(default_factory=list)
     identifier: Optional[str] = None
+    vendor_code: Optional[str] = None
+    buying_price: Annotated[
+        Union[Decimal, None, msgspec.UnsetType],
+        msgspec.Meta(
+            description="Omitted when the caller lacks product.read_purchase_price."
+        ),
+    ] = None
     remains: Annotated[
         Union[Decimal, None, msgspec.UnsetType],
         msgspec.Meta(description="Omitted when the caller lacks product.read_stock."),
