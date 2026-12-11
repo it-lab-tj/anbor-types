@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import EmailStr, StringConstraints, Field
 
@@ -151,3 +151,6 @@ type ATOtpBase64 = Annotated[
 
 
 type ATOtpAny = Annotated[ATOtp | ATOtpBase64, Field(union_mode="left_to_right")]
+
+# Which contact of a user or company is being verified.
+type ATContactKind = Literal["phone", "email"]
