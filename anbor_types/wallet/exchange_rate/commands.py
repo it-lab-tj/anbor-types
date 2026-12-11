@@ -16,3 +16,7 @@ class ExchangeRateUpdateCommand(ExchangeRateUpdateDTO, Command):
 
 class ExchangeRateDeleteCommand(Command):
     id: ID_T
+
+
+class ExchangeRateToggleCommand(Command):
+    id: ID_T
