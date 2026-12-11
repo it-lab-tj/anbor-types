@@ -19,3 +19,4 @@ class ContentTypeEnum(StrEnum):
     BUSINESS_DOCUMENT = "warehouse_businessdocument"
     SERVICE = "catalog_service"
     PRODUCT = "catalog_product"
+    LEAD = "identity_lead"
