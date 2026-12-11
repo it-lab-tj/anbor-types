@@ -2,9 +2,54 @@ from datetime import datetime
 from typing import Optional
 
 import msgspec
+from pydantic import Field, StringConstraints
+from typing_extensions import Annotated
 
-from anbor_types import ID_T
+from anbor_types import ID_T, BasePydanticModel
+from anbor_types.common.constraints import NAME_REGEX
 from anbor_types.identity.user.dto import AuthorInfoShortDTO
+
+CURRENCY_NAME_MAX_LENGTH = 100
+CURRENCY_SHORT_NAME_MAX_LENGTH = 10
+CURRENCY_FRACTIONAL_UNIT_MAX_LENGTH = 100
+CURRENCY_BID_MAX = 32767  # SmallInteger column
+
+type ATCurrencyName = Annotated[
+    str,
+    StringConstraints(
+        min_length=1,
+        max_length=CURRENCY_NAME_MAX_LENGTH,
+        pattern=NAME_REGEX.pattern,
+        strip_whitespace=True,
+    ),
+]
+type ATCurrencyShortName = Annotated[
+    str,
+    StringConstraints(
+        min_length=1,
+        max_length=CURRENCY_SHORT_NAME_MAX_LENGTH,
+        pattern=NAME_REGEX.pattern,
+        strip_whitespace=True,
+    ),
+]
+type ATCurrencyFractionalUnit = Annotated[
+    str,
+    StringConstraints(
+        min_length=1,
+        max_length=CURRENCY_FRACTIONAL_UNIT_MAX_LENGTH,
+        pattern=NAME_REGEX.pattern,
+        strip_whitespace=True,
+    ),
+]
+type ATCurrencyBid = Annotated[int, Field(ge=1, le=CURRENCY_BID_MAX)]
+
+
+# Full-state PUT: code and country stay as the template set them.
+class CurrencyUpdateDTO(BasePydanticModel):
+    name: ATCurrencyName
+    short_name: ATCurrencyShortName
+    fractional_unit: ATCurrencyFractionalUnit
+    bid: ATCurrencyBid
 
 
 class CurrencyListDTO(msgspec.Struct):

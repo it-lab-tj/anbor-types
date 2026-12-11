@@ -20,6 +20,10 @@ class ExchangeRateCreateDTO(BasePydanticModel):
     rate: ATRate
 
 
+class ExchangeRateUpdateDTO(BasePydanticModel):
+    rate: ATRate
+
+
 class ExchangeRateDTO(msgspec.Struct):
     id: ID_T
     target_currency: CurrencyShortDTO
