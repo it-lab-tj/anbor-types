@@ -235,3 +235,7 @@ class SubjectClientHistoryListDTO(msgspec.Struct):
     business_document_id: Optional[ID_T] = None
     currency: Optional[CurrencyShortDTO] = None
     vendor_code: Optional[str] = None
+
+
+class SubjectImportResultDTO(BasePydanticModel):
+    created_count: int

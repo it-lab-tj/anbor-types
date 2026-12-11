@@ -31,7 +31,7 @@ class UserSessionPlatformEnum(IntEnum):
 class PermissionBoundaryEnum(StrEnum):
     """The area of the product a permission applies to.
 
-    A boundary is deliberately independent of any table or Django content type:
+    A boundary is deliberately independent of any table:
     tables get renamed and models get split, while a permission's identity has
     to stay put. Values are persisted -- in permission codenames
     (``<boundary>.<action>``) and in

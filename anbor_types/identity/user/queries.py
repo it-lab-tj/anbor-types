@@ -7,6 +7,7 @@ from anbor_types.api.filter_specs import AFStatus
 from anbor_types.api.queries import ShortListQuery
 from anbor_types.api.types import OrderingAllowedFieldsT
 from anbor_types.common.annotated import ATDatetimeRN
+from anbor_types.identity.annotated import ATPhone
 from anbor_types.utils.filter.meta import FilterMeta, FilterSpec
 from anbor_types.utils.mixins import OrderingQueryMixin
 
@@ -34,3 +35,9 @@ class StaffMemberListQuery(ListQuery, OrderingQueryMixin, metaclass=FilterMeta):
 
 class StaffMemberDetailedQuery(Query):
     id: ID_T
+
+
+class UserPhoneAvailabilityQuery(Query):
+    """Free means nobody in the caller's company holds it."""
+
+    phone: ATPhone
