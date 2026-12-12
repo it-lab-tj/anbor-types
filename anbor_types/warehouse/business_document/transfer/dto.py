@@ -36,7 +36,7 @@ class TransferDocumentCreateDTO[TItem: TransferDocumentItemCreateDTO](
 ):
     debit_id: ID_T
     credit_id: ID_T
-    project_id: Optional[ID_T] = Field(default=None)
+    project_id: ID_T
     comment: Optional[ATComment] = Field(default=None)
     shipped_at: ATDatetimeDefault = Field(default_factory=get_now_utc)
     confirmed: bool = Field(default=False)
@@ -58,7 +58,7 @@ class TransferDocumentUpdateDTO[TItem: TransferDocumentItemUpdateDTO](
     debit_id: ID_T
     credit_id: ID_T
     shipped_at: ATDatetime
-    project_id: Optional[ID_T] = Field(default=None)
+    project_id: ID_T
     tag_id: Optional[ID_T] = None
     comment: Optional[ATComment] = None
     confirmed: bool = Field(default=False)
