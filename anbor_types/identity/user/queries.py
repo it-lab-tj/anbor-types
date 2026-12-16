@@ -41,3 +41,7 @@ class UserPhoneAvailabilityQuery(Query):
     """Free means nobody in the caller's company holds it."""
 
     phone: ATPhone
+
+
+class UserSessionsListQuery(ListQuery):
+    pass
