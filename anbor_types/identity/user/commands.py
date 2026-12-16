@@ -10,6 +10,7 @@ from anbor_types.identity.user.dto import (
     StaffMemberUpdateDTO,
     UserConfirmationRequestDTO,
     UserAuthMeta,
+    UserSessionsLogoutDTO,
 )
 from anbor_types.identity.annotated import ATUserUsername
 
@@ -100,3 +101,7 @@ class StaffMemberUpdateCommand(StaffMemberUpdateDTO, Command):
 
 class StaffMemberDeleteCommand(BasePydanticModel, Command):
     id: ID_T
+
+
+class UserSessionsLogoutCommand(UserSessionsLogoutDTO, Command):
+    pass

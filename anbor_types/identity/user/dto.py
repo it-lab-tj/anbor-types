@@ -162,3 +162,10 @@ class UserAccountDeactivateConfirmCommand(Command):
     # could only be found by guessing it, with nothing to count failures against.
     id: ID_T
     otp: ATOtp
+
+
+class UserSessionsLogoutDTO(BasePydanticModel):
+    family_ids: Annotated[
+        list[ID_T],
+        Field(max_length=100),
+    ]
