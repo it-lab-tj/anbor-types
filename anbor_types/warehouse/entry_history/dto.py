@@ -85,5 +85,8 @@ class CatalogEntryProfitHistoryListDTO(msgspec.Struct):
     amount: Decimal
     created_by: AuthorInfoShortDTO
     project: NameIdDTO
+    # Both in the company's base currency, unlike `price` and `amount`, which
+    # are in `currency` -- so never derive one of these from those.
+    cost: Decimal
     profit: Decimal
     images: List[CatalogEntryImageListDTO] = msgspec.field(default_factory=list)
