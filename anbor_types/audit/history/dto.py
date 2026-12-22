@@ -6,22 +6,25 @@ import msgspec
 from anbor_types import ID_T
 
 
+class AuditUserDTO(msgspec.Struct):
+    id: ID_T
+    full_name: str
+
+
 class AuditActionListDTO(msgspec.Struct):
     id: ID_T
-    # `<content_type>.<action>`
+    # The stored `<content_type>.<action>`, split for the client.
+    content_type: str
     action: str
+    # The root change record of the action; None only for a header with no records.
+    content_id: Optional[ID_T]
     created_at: datetime
     # None for system actions.
-    created_by_id: Optional[ID_T]
+    created_by: Optional[AuditUserDTO]
     trace_id: ID_T
 
 
 type ATAuditState = Literal["created", "updated", "deleted"]
-
-
-class AuditUserDTO(msgspec.Struct):
-    id: ID_T
-    full_name: str
 
 
 class AuditRefDTO(msgspec.Struct):
