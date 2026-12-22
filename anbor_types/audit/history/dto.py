@@ -48,6 +48,8 @@ class AuditObjectChangeDTO(msgspec.Struct):
     content_type: str
     content_id: ID_T
     repr: Optional[str]
+    # How `diff` was written; the version of the schema that recorded the change.
+    schema_version: int
     state: ATAuditState
     diff: List[AuditFieldDiffDTO]
 
@@ -61,6 +63,8 @@ class AuditObjectHistoryDTO(msgspec.Struct):
     created_by: Optional[AuditUserDTO]
     content_type: str
     content_id: ID_T
+    # None when only the parts changed and the object itself has no record.
+    schema_version: Optional[int]
     # `updated` with an empty `diff` when only the parts changed.
     state: ATAuditState
     diff: List[AuditFieldDiffDTO]
