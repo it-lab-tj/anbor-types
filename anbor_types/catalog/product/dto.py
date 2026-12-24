@@ -28,6 +28,7 @@ from anbor_types.catalog.product.constraints import (
 )
 from anbor_types.common.annotated import ATPrice
 from anbor_types.common.dto import NameDTO, NameIdDTO
+from anbor_types.wallet.currency.dto import CurrencyShortDTO
 
 
 class ProductSubjectRemainsListDTO(msgspec.Struct):
@@ -238,3 +239,5 @@ class CatalogEntryPositionListDTO(msgspec.Struct):
     measurement_unit: Optional[NameIdDTO] = None
     second_measurement_unit: Optional[NameIdDTO] = None
     measurement_units_ratio: Optional[Decimal] = None
+    # Optional: `catalog_entry.currency_id` is nullable.
+    currency: Optional[CurrencyShortDTO] = None
