@@ -2,7 +2,7 @@ from dataclasses import dataclass
 import datetime as datetime_package
 from decimal import Decimal
 from enum import Enum
-from typing import Any, Optional, Tuple, Type
+from typing import Any, Dict, Optional, Tuple, Type
 from uuid import UUID
 
 from anbor_types import Numeric
@@ -36,6 +36,25 @@ class FilterContainer[TValue]:
         self.lookup = lookup
         self.field = field
 
+    def is_match(self, values: Dict[str, Any]) -> bool:
+        if self.lookup == FilterLookupEnum.EQ:
+            return values.get(self.field) == self.value
+        if self.lookup == FilterLookupEnum.IN:
+            return values.get(self.field) in self.value
+        return False
+
+class FilterCase:
+    def __init__(self, *filters: FilterContainer) -> None:
+        self._filters = filters
+
+    def is_match(self, values: Dict[str, Any]) -> bool:
+        known = {f.field for f in self._filters}
+
+        for field, value in values.items():
+            if field not in known and value is not None:
+                return False
+
+        return all(f.is_match(values) for f in self._filters)
 
 @dataclass(frozen=True, slots=True)
 class FilterSpec[TValue]:
