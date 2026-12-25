@@ -25,6 +25,7 @@ from anbor_types.utils.functions import (
     parse_single_line_str,
     default_utc_now,
     collapse_whitespace,
+    capitalize_words,
 )
 from anbor_types.common.constraints import (
     ADDRESS_MAX_LENGTH,
@@ -36,6 +37,9 @@ from anbor_types.utils.validators import regex_validator_factory
 
 # ===== Str =====
 type ATSingleLineStr = Annotated[str, BeforeValidator(parse_single_line_str)]
+
+# "основная касса" -> "Основная Касса". Metadata for input aliases only.
+CapitalizeWords = AfterValidator(capitalize_words)
 
 # Shared name of an entity. Whitespace is collapsed before the check, so
 # "склад " and "склад  X" are stored as "склад" and "склад X" -- the name

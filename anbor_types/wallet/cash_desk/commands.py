@@ -1,15 +1,19 @@
-from typing import List
+from typing import Annotated, List
 
 from pydantic import Field
 
 from anbor_types import ID_T, BasePydanticModel, Command
-from anbor_types.common.annotated import ATDatetime, ATPrice
+from anbor_types.common.annotated import ATDatetime, ATPrice, CapitalizeWords
 from anbor_types.wallet.cash_desk.constraints import CASH_DESK_TITLE_MAX_LENGTH
 from anbor_types.api.constants import DECIMAL_ZERO
 
 
 class CashDeskCreateDTO(BasePydanticModel):
-    title: str = Field(min_length=1, max_length=CASH_DESK_TITLE_MAX_LENGTH)
+    title: Annotated[
+        str,
+        Field(min_length=1, max_length=CASH_DESK_TITLE_MAX_LENGTH),
+        CapitalizeWords,
+    ]
 
 
 class CashDeskCreateCommand(CashDeskCreateDTO, Command): ...

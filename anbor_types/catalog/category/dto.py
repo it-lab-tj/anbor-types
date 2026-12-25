@@ -1,7 +1,7 @@
-from typing import Optional, List
+from typing import Annotated, Optional, List
 import msgspec
 from anbor_types import INT_ID_T, ID_T, BasePydanticModel
-from anbor_types.common.annotated import ATSingleLineStr
+from anbor_types.common.annotated import ATSingleLineStr, CapitalizeWords
 
 
 class CharValueDTO(BasePydanticModel):
@@ -10,7 +10,8 @@ class CharValueDTO(BasePydanticModel):
 
 
 class CategoryUpdateDTO(BasePydanticModel):
-    name: ATSingleLineStr
+    # Not ATCategoryName: catalog/annotated.py imports this module.
+    name: Annotated[ATSingleLineStr, CapitalizeWords]
     parent_id: Optional[ID_T] = None
 
 

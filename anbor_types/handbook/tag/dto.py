@@ -5,12 +5,13 @@ import msgspec
 from pydantic import Field
 
 from anbor_types import ID_T, BasePydanticModel
+from anbor_types.common.annotated import CapitalizeWords
 from anbor_types.common.enums import ContentTypeEnum, StatusEnum
 from anbor_types.handbook import constraints
 
 
 class TagCreateDTO(BasePydanticModel):
-    name: str
+    name: Annotated[str, CapitalizeWords]
     text_color: Annotated[
         int,
         Field(
@@ -49,7 +50,7 @@ class TagWithDocumentsCountListDTO(msgspec.Struct):
 
 
 class TagUpdateDTO(BasePydanticModel):
-    name: str
+    name: Annotated[str, CapitalizeWords]
     text_color: Annotated[
         int,
         Field(

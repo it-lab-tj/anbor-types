@@ -23,14 +23,14 @@ from anbor_types.wallet.operating_expense.dto import OperatingExpenseShortListDT
 from anbor_types.warehouse.business_document.subject.queries import (
     SubjectClientHistoryListQuery,
 )
-from anbor_types.warehouse.annotated import ATSubjectName
+from anbor_types.warehouse.annotated import ATSubjectFullName, ATSubjectName
 from anbor_types.warehouse.constants.enums import SubjectKindEnum
 
 
 class SubjectCreateDTO(BasePydanticModel):
     name: ATSubjectName
     kind: SubjectKindEnum
-    full_name: Optional[str] = None
+    full_name: Optional[ATSubjectFullName] = None
     phone: Optional[str] = None
     email: Optional[str] = None
     address: Optional[str] = None
@@ -102,7 +102,7 @@ class SubjectDetailedDTO(msgspec.Struct):
 
 class SubjectUpdateDTO(BasePydanticModel):
     name: ATSubjectName
-    full_name: Optional[str] = None
+    full_name: Optional[ATSubjectFullName] = None
     phone: Optional[str] = None
     email: Optional[str] = None
     address: Optional[str] = None

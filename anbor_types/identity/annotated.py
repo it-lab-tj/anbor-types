@@ -2,6 +2,7 @@ from typing import Annotated, Literal
 
 from pydantic import EmailStr, StringConstraints, Field
 
+from anbor_types.common.annotated import CapitalizeWords
 from anbor_types.identity.constraints import (
     CITY_NAME_MAX_LENGTH,
     CITY_NAME_MIN_LENGTH,
@@ -44,6 +45,10 @@ type ATUserName = Annotated[
     ),
     regex_validator_factory(USER_NAME_REGEX, normalize=True),
 ]
+
+
+# Separate from ATUserName, which also types `username`: a login keeps its case.
+type ATPersonName = Annotated[ATUserName, CapitalizeWords]
 
 
 type ATLeadName = Annotated[

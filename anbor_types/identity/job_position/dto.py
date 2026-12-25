@@ -1,10 +1,11 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Annotated, List, Optional
 
 import msgspec
 from pydantic import Field
 
 from anbor_types import INT_ID_T, ID_T, BasePydanticModel
+from anbor_types.common.annotated import CapitalizeWords
 from anbor_types.common.dto import NameIdDTO
 from anbor_types.common.enums import StatusEnum
 
@@ -34,7 +35,7 @@ class JobPositionWriteDTO(BasePydanticModel):
     it never displayed.
     """
 
-    name: str = Field(min_length=1, max_length=100)
+    name: Annotated[str, Field(min_length=1, max_length=100), CapitalizeWords]
     permission_ids: List[INT_ID_T] = Field(default_factory=list)
     object_scopes: List[JobPositionObjectScopeInputDTO] = Field(default_factory=list)
 

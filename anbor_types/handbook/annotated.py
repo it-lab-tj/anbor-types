@@ -2,7 +2,7 @@ from typing import Annotated
 
 from pydantic import Field, StringConstraints, constr
 
-from anbor_types.common.annotated import ATDatetime
+from anbor_types.common.annotated import ATDatetime, CapitalizeWords
 from anbor_types.common.constraints import DATETIME_MAX, DATETIME_MIN, NAME_REGEX
 from anbor_types.handbook.constraints import (
     OPERING_EXPENSE_TITLE_MAX_LENGTH,
@@ -59,6 +59,7 @@ type ATProjectName = Annotated[
         pattern=NAME_REGEX.pattern,
         strip_whitespace=True,
     ),
+    CapitalizeWords,
 ]
 
 # Free text: bounded, no shape to declare.
@@ -97,4 +98,5 @@ type ATOperatingExpenseTitle = Annotated[
         pattern=NAME_REGEX.pattern,
         strip_whitespace=True,
     ),
+    CapitalizeWords,
 ]

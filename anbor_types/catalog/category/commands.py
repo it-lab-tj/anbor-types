@@ -1,12 +1,12 @@
 from typing import List, Optional
 
 from anbor_types import INT_ID_T, BasePydanticModel, Command, ID_T
-from anbor_types.catalog.annotated import ATSingleLineStr
+from anbor_types.catalog.annotated import ATCategoryName
 from anbor_types.catalog.enums import CategoryKindEnum
 
 
 class CategoryCreateCommand(Command):
-    name: ATSingleLineStr
+    name: ATCategoryName
     parent_id: Optional[ID_T] = None
     image_id: Optional[ID_T] = None
     kind: CategoryKindEnum
@@ -14,7 +14,7 @@ class CategoryCreateCommand(Command):
 
 class CategoryUpdateCommand(Command):
     id: ID_T
-    name: ATSingleLineStr
+    name: ATCategoryName
     parent_id: Optional[ID_T] = None
 
 

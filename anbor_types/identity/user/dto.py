@@ -16,6 +16,7 @@ from pydantic import Field, StringConstraints, BeforeValidator
 from anbor_types import ID_T, BasePydanticModel, Command
 from anbor_types.common.dto import FileShortDTO, NameIdDTO
 from anbor_types.identity.annotated import (
+    ATPersonName,
     ATUserName,
     ATEmail,
     ATPhone,
@@ -49,8 +50,8 @@ class StaffMemberShortDTO(msgspec.Struct):
 class StaffMemberCreateDTO(BasePydanticModel):
     username: ATUserName
     email: ATEmail
-    first_name: ATUserName
-    last_name: ATUserName
+    first_name: ATPersonName
+    last_name: ATPersonName
     # Phone is required by the domain user-creation validation profile.
     phone: ATPhone
     information: Optional[ATInformationStr] = None
@@ -63,8 +64,8 @@ class StaffMemberCreateDTO(BasePydanticModel):
 
 class StaffMemberUpdateDTO(BasePydanticModel):
     email: ATEmail
-    first_name: ATUserName
-    last_name: ATUserName
+    first_name: ATPersonName
+    last_name: ATPersonName
     phone: ATPhone
     information: Optional[ATInformationStr] = None
     address: Optional[ATAddress] = None

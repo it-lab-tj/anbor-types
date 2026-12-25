@@ -7,7 +7,7 @@ from anbor_types.catalog.category.dto import CharValueDTO
 from anbor_types.catalog.product import constraints as product_constraints
 from anbor_types.catalog import constraints as catalog_enty_constraints
 from anbor_types.common import constraints as common_constraints
-from anbor_types.common.annotated import ATSingleLineStr
+from anbor_types.common.annotated import ATSingleLineStr, CapitalizeWords
 
 # ===== BASE =====
 # TOFIX: every alias in this file except ATCatalogEntryVendorCode wraps
@@ -21,7 +21,9 @@ type ATCatalogEntryName = Annotated[
         min_length=common_constraints.NAME_MIN_LENGTH,
         pattern=common_constraints.NAME_REGEX,
     ),
+    CapitalizeWords,
 ]
+type ATCategoryName = Annotated[ATSingleLineStr, CapitalizeWords]
 type ATCatalogEntryDescription = Annotated[
     Optional[ATSingleLineStr],
     constr(max_length=common_constraints.DESCRIPTION_MAX_LENGTH),
