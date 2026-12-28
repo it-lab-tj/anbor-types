@@ -36,6 +36,8 @@ class InventoryAnalyticsLiquidDTO(msgspec.Struct):
     API has always sent as a full timestamp; nothing about the response
     changed with this.
 
+    ``sold_count`` is units, not documents: a receipt for ten pieces adds ten.
+
     ``revenue_change_percent`` compares ``revenue`` against the equally long
     window immediately before the requested one. It is null -- not zero --
     when that window earned nothing, because a rise from nothing has no
@@ -44,7 +46,7 @@ class InventoryAnalyticsLiquidDTO(msgspec.Struct):
 
     product_name: str
     last_sold_at: datetime
-    sales_count: int
+    sold_count: Decimal
     revenue: Decimal
     revenue_change_percent: Optional[Decimal]
     # The product's first image or nothing, as on `InventoryAnalyticsIlliquidDTO`.
@@ -102,43 +104,6 @@ class InventoryAnalyticsIlliquidListDTO(
 
     rows: List[InventoryAnalyticsIlliquidDTO]
     total_frozen_amount: Decimal
-
-
-class TopSellingEntryDTO(msgspec.Struct):
-    """One row of the best-selling top, over the requested window.
-
-    ``sold_count`` is units, not documents -- the sum of the line counts, so a
-    receipt for ten pieces contributes ten. ``revenue`` is what those lines
-    charged in company currency: price x count, less the line discount, at the
-    document's rate. The same expression every other report in this boundary
-    uses, so two panels cannot disagree about one product's takings.
-    """
-
-    entry_id: ID_T
-    entry_name: str
-    sold_count: Decimal
-    revenue: Decimal
-    images: Tuple[ImageMediumDTO, ...] = ()
-
-
-class TopSellingListDTO(ListQueryResponse[TopSellingEntryDTO]):
-    """The top plus its footer total.
-
-    ``count``, ``total_sold_count`` and ``total_revenue`` describe the WHOLE
-    selection rather than the returned page, and all three are read off the
-    same grouped subquery the rows come from -- including the
-    ``sold_count__rn`` bound. A footer counted over one set and summed over
-    another would simply be wrong.
-
-    ``rows`` is redeclared, identically to what the generic already says: the
-    OpenAPI generator does not follow a type parameter through a subclass, so
-    without this the schema documents the rows as bare objects and the frontend
-    loses every field name.
-    """
-
-    rows: List[TopSellingEntryDTO]
-    total_sold_count: Decimal
-    total_revenue: Decimal
 
 
 class InventoryAnalyticsCashFlowDTO(msgspec.Struct):
