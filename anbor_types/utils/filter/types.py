@@ -48,12 +48,8 @@ class FilterCase:
         self._filters = filters
 
     def is_match(self, values: Dict[str, Any]) -> bool:
-        known = {f.field for f in self._filters}
-
-        for field, value in values.items():
-            if field not in known and value is not None:
-                return False
-
+        # Fields the case does not name are not looked at. Whoever caches by a
+        # case must require the ones missing from the cache key to be None.
         return all(f.is_match(values) for f in self._filters)
 
 @dataclass(frozen=True, slots=True)
