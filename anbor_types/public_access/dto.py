@@ -1,5 +1,6 @@
 from datetime import datetime
-from typing import Optional, Union
+from decimal import Decimal
+from typing import List, Optional, Union
 
 import msgspec
 
@@ -20,6 +21,7 @@ from anbor_types.warehouse.business_document.service.dto import (
 from anbor_types.warehouse.business_document.transfer.dto import (
     TransferDocumentDetailedDTO,
 )
+from anbor_types.wallet.constants import WalletDocumentKindEnum
 
 
 class PublicLinkDTO(msgspec.Struct):
@@ -39,21 +41,72 @@ class PublicLinkDTO(msgspec.Struct):
     available_until: Optional[datetime]
 
 
-#: What a resolved public link yields. Deliberately the same detailed DTOs the
-#: authenticated routes return -- a public link is a view onto the same record,
-#: not a separate projection of it.
+class PublicRelatedDocumentDTO(msgspec.Struct):
+    """A money document paying a shared business document.
+
+    Deliberately narrow: whoever holds the link reads it, so no ids, author,
+    counterparty or expense article.
+    """
+
+    kind: WalletDocumentKindEnum
+    amount: Decimal
+    confirmed_at: datetime
+    currency: Optional[str] = None
+    cash_desk: Optional[str] = None
+
+
+# Subclasses rather than a field on the shared DTOs: the authenticated routes
+# return those, and fetch related documents on their own.
+class PublicSaleDocumentDTO(SaleDocumentDetailedDTO):
+    related_documents: List[PublicRelatedDocumentDTO] = msgspec.field(
+        default_factory=list
+    )
+
+
+class PublicPurchaseDocumentDTO(PurchaseDocumentDetailedDTO):
+    related_documents: List[PublicRelatedDocumentDTO] = msgspec.field(
+        default_factory=list
+    )
+
+
+class PublicTransferDocumentDTO(TransferDocumentDetailedDTO):
+    related_documents: List[PublicRelatedDocumentDTO] = msgspec.field(
+        default_factory=list
+    )
+
+
+class PublicAdjustmentDocumentDTO(AdjustmentDocumentDetailedDTO):
+    related_documents: List[PublicRelatedDocumentDTO] = msgspec.field(
+        default_factory=list
+    )
+
+
+class PublicServiceDocumentDTO(ServiceDocumentDetailedDTO):
+    related_documents: List[PublicRelatedDocumentDTO] = msgspec.field(
+        default_factory=list
+    )
+
+
+#: What a resolved public link yields: the same record the authenticated routes
+#: return, documents additionally carrying what was paid against them.
 PublicLinkContentDTO = Union[
     ProductDetailedDTO,
     ServiceDetailedDTO,
-    SaleDocumentDetailedDTO,
-    PurchaseDocumentDetailedDTO,
-    TransferDocumentDetailedDTO,
-    AdjustmentDocumentDetailedDTO,
-    ServiceDocumentDetailedDTO,
+    PublicSaleDocumentDTO,
+    PublicPurchaseDocumentDTO,
+    PublicTransferDocumentDTO,
+    PublicAdjustmentDocumentDTO,
+    PublicServiceDocumentDTO,
 ]
 
 __all__ = [
     "PublicLinkContentDTO",
     "PublicLinkContentTypeEnum",
     "PublicLinkDTO",
+    "PublicAdjustmentDocumentDTO",
+    "PublicPurchaseDocumentDTO",
+    "PublicRelatedDocumentDTO",
+    "PublicSaleDocumentDTO",
+    "PublicServiceDocumentDTO",
+    "PublicTransferDocumentDTO",
 ]
