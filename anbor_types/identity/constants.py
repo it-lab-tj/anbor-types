@@ -15,6 +15,7 @@ class OtpKindEnum(IntEnum):
     INVITATION = 4
     USER_DEACTIVATION = 5
     DEMO_REGISTER = 6
+    REGISTRATION_CONFIRMATION = 7
 
 
 class UserSessionPlatformEnum(IntEnum):
