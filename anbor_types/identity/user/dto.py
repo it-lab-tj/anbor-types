@@ -94,6 +94,8 @@ class StaffMemberListDTO(msgspec.Struct):
     phone: Optional[str] = None
     avatar_url: Optional[str] = None
     job_position: Optional[NameIdDTO] = None
+    # Filed but not yet confirmed or rejected: the employee is still active.
+    pending_dismissal_note_id: Optional[ID_T] = None
 
 
 class StaffMemberDetailedDTO(msgspec.Struct):
