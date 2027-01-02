@@ -1,10 +1,11 @@
 from datetime import datetime
-from typing import Annotated, Any, Dict, List
+from typing import Annotated, List
 
 import msgspec
 from pydantic import Field
 
 from anbor_types import ID_T, BasePydanticModel
+from anbor_types.notification.inbox import Inbox
 
 NOTIFICATION_IDS_MAX_COUNT = 50
 
@@ -17,11 +18,11 @@ class NotificationIdsDTO(BasePydanticModel):
     ids: ATNotificationIds
 
 
-class NotificationDTO(msgspec.Struct):
+class InboxNotificationDTO(msgspec.Struct):
     id: ID_T
     kind: int
-    # Free-form by design: header, message, content_type, redirect_url, ids ...
-    # whatever the producer put there. The client reads the keys it knows.
-    payload: Dict[str, Any]
+    # The payload's shape; read it together with ``payload.kind``.
+    version: int
+    payload: Inbox
     is_read: bool
     created_at: datetime
