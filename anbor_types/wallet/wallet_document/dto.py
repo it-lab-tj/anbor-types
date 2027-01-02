@@ -132,6 +132,7 @@ class WalletDocumentTransferCreateDTO(BasePydanticModel):
     amount: Decimal
     operating_expense_id: ID_T
     comment: str
+    confirmed_at: ATDatetimeDefault = Field(default_factory=get_now_utc)
     file_ids: Optional[ATFileIds] = Field(default=None)
 
 
@@ -147,6 +148,7 @@ class WalletTransferListDTO(msgspec.Struct):
     credit: CashDeskShortListDTO
     amount: Decimal
     number: str
+    confirmed_at: datetime
     created_at: datetime
     created_by: AuthorInfoShortDTO
     operating_expense: OperatingExpenseShortListDTO
